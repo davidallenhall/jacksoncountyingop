@@ -323,7 +323,7 @@
   .leader .ph.el-ph .el{width:62%;height:62%}
   .soon .el{width:22px;height:20px;vertical-align:-4px;margin-right:8px}
   footer .el{width:34px;height:30px;vertical-align:middle;margin-right:10px}
-  .hero-map{margin:0;width:100%;max-width:400px;justify-self:center;aspect-ratio:480/560}
+  .hero-map{margin:0;width:100%;max-width:400px;justify-self:center;aspect-ratio:440/560}
   .hero-map svg{width:100%;height:100%;display:block;overflow:visible}
   @media (prefers-reduced-motion:no-preference){.jc-pop{animation:jcpop .9s .3s ease-out both}@keyframes jcpop{from{transform:var(--t0)}to{transform:var(--t1)}}}
   @media (max-width:900px){.hero-map{max-width:280px}}
@@ -1186,8 +1186,8 @@ document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>do
     var all=topojson.feature(us,us.objects.counties).features.filter(function(f){return String(f.id).slice(0,2)==='18'});
     var state=topojson.feature(us,us.objects.states).features.find(function(f){return String(f.id)==='18'});
     var jc=all.find(function(f){return String(f.id)==='18071'});
-    var W=480,H=560,pad=24;
-    var proj=d3.geoTransverseMercator().rotate([86.3,-39.8]).fitExtent([[pad,pad],[W-pad-90,H-pad]],state), path=d3.geoPath(proj);
+    var W=440,H=560,pad=24;
+    var proj=d3.geoTransverseMercator().rotate([86.3,-39.8]).fitExtent([[pad,pad],[W-pad-40,H-pad]],state), path=d3.geoPath(proj);
     var svg=d3.select(fig).append('svg').attr('viewBox','0 0 '+W+' '+H).attr('aria-hidden','true');
     var defs=svg.append('defs');
     var f=defs.append('filter').attr('id','jcShadow').attr('x','-50%').attr('y','-50%').attr('width','200%').attr('height','200%');
@@ -1200,9 +1200,11 @@ document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>do
     var t0='translate('+c[0]+'px,'+c[1]+'px) scale(1) translate('+(-c[0])+'px,'+(-c[1])+'px)';
     svg.append('path').attr('d',path(jc)).attr('class','jc-pop').attr('fill','#b22234').attr('stroke','#fff').attr('stroke-width',2/s)
       .attr('filter','url(#jcShadow)').style('transform',t1).style('--t0',t0).style('--t1',t1);
-    var lx=c[0]+dx+62, ly=c[1]+dy-54;
-    svg.append('line').attr('x1',c[0]+dx+18).attr('y1',c[1]+dy-10).attr('x2',lx-6).attr('y2',ly+8).attr('stroke','#fff').attr('stroke-width',1.5);
-    svg.append('text').attr('x',lx).attr('y',ly).attr('fill','#fff').attr('font-family','-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif').attr('font-weight',700).attr('font-size',20).text('Jackson County');
+    var bb=path.bounds(jc), by=c[1]+dy+(bb[1][1]-c[1])*s;
+    svg.append('text').attr('x',c[0]+dx).attr('y',by+24).attr('text-anchor','middle')
+      .attr('fill','#fff').attr('stroke','#14284b').attr('stroke-width',5).attr('stroke-linejoin','round').attr('paint-order','stroke')
+      .attr('font-family','-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif').attr('font-weight',800).attr('font-size',19).attr('letter-spacing',.3)
+      .text('Jackson County');
   }).catch(function(){fig.style.display='none'});
 })();
 </script>
