@@ -323,6 +323,18 @@
   .leader .ph.el-ph .el{width:62%;height:62%}
   .soon .el{width:22px;height:20px;vertical-align:-4px;margin-right:8px}
   footer .el{width:34px;height:30px;vertical-align:middle;margin-right:10px}
+  .hero-map{margin:0;width:100%;max-width:400px;justify-self:center;aspect-ratio:480/560}
+  .hero-map svg{width:100%;height:100%;display:block;overflow:visible}
+  @media (prefers-reduced-motion:no-preference){.jc-pop{animation:jcpop .9s .3s ease-out both}@keyframes jcpop{from{transform:var(--t0)}to{transform:var(--t1)}}}
+  @media (max-width:900px){.hero-map{max-width:280px}}
+  .upcoming{padding:56px 0 8px}
+  .upcoming h2{font-size:clamp(26px,3vw,34px);color:var(--navy);margin-bottom:22px}
+  .upc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;list-style:none;margin:0;padding:0}
+  .upc li{background:#fff;border:1px solid var(--line);border-top:4px solid var(--red);border-radius:12px;padding:16px 16px 18px}
+  .upc .d{display:block;font-weight:700;font-size:14px;letter-spacing:1px;text-transform:uppercase;color:var(--red)}
+  .upc .t{display:block;margin-top:6px;font-size:16px;color:var(--ink);line-height:1.35}
+  @media (max-width:900px){.upc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:520px){.upc{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -392,16 +404,7 @@
           <a class="btn btn-ghost" href="#events">See 2027 Events</a>
         </div>
       </div>
-      <div class="hero-card sans">
-        <h3>Coming Up in 2027</h3>
-        <ul>
-          <li><span class="d">Jan 6</span><span class="t">Candidate filing opens</span></li>
-          <li><span class="d">Feb 5</span><span class="t">Filing deadline, by noon</span></li>
-          <li><span class="d">April</span><span class="t">Lincoln Day Dinner, date coming soon</span></li>
-          <li><span class="d">May 4</span><span class="t">Municipal Primary Election</span></li>
-          <li><span class="d">Nov 2</span><span class="t">Municipal Election Day</span></li>
-        </ul>
-      </div>
+      <figure class="hero-map" id="inMap" role="img" aria-label="Map of Indiana with Jackson County raised and highlighted in red"></figure>
     </div>
   </section>
 
@@ -415,6 +418,14 @@
   </div>
 
 
+
+  <section class="upcoming" id="coming-up">
+    <div class="wrap">
+      <div class="kicker sans">Mark Your Calendar</div>
+      <h2>Coming up in 2027</h2>
+      <ul class="upc sans"><li><span class="d">Jan 6</span><span class="t">Candidate filing opens</span></li><li><span class="d">Feb 5</span><span class="t">Filing deadline, by noon</span></li><li><span class="d">April</span><span class="t">Lincoln Day Dinner, date coming soon</span></li><li><span class="d">May 4</span><span class="t">Municipal Primary Election</span></li><li><span class="d">Nov 2</span><span class="t">Municipal Election Day</span></li></ul>
+    </div>
+  </section>
   <section id="numbers" class="numbers">
     <div class="wrap grid">
       <div class="pie-wrap">
@@ -1164,6 +1175,36 @@ document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
   t.classList.add('active');document.getElementById('tab-'+t.dataset.tab).classList.add('active');
 }));
 document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<script>
+/* Indiana map from U.S. Census county boundaries (us-atlas); Jackson County is FIPS 18071 */
+(function(){
+  var fig=document.getElementById('inMap'); if(!fig||!window.d3||!window.topojson){if(fig)fig.style.display='none';return;}
+  fetch('https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/counties-10m.json').then(function(r){return r.json()}).then(function(us){
+    var all=topojson.feature(us,us.objects.counties).features.filter(function(f){return String(f.id).slice(0,2)==='18'});
+    var state=topojson.feature(us,us.objects.states).features.find(function(f){return String(f.id)==='18'});
+    var jc=all.find(function(f){return String(f.id)==='18071'});
+    var W=480,H=560,pad=24;
+    var proj=d3.geoTransverseMercator().rotate([86.3,-39.8]).fitExtent([[pad,pad],[W-pad-90,H-pad]],state), path=d3.geoPath(proj);
+    var svg=d3.select(fig).append('svg').attr('viewBox','0 0 '+W+' '+H).attr('aria-hidden','true');
+    var defs=svg.append('defs');
+    var f=defs.append('filter').attr('id','jcShadow').attr('x','-50%').attr('y','-50%').attr('width','200%').attr('height','200%');
+    f.append('feDropShadow').attr('dx',4).attr('dy',10).attr('stdDeviation',7).attr('flood-color','#000').attr('flood-opacity',.45);
+    svg.append('g').selectAll('path').data(all).join('path').attr('d',path)
+      .attr('fill',function(d){return String(d.id)==='18071'?'rgba(0,0,0,.28)':'rgba(255,255,255,.13)'}).attr('stroke','rgba(255,255,255,.35)').attr('stroke-width',1);
+    svg.append('path').attr('d',path(state)).attr('fill','none').attr('stroke','#fff').attr('stroke-width',2.5).attr('stroke-linejoin','round');
+    var c=path.centroid(jc), s=1.35, dx=10, dy=-22;
+    var t1='translate('+(c[0]+dx)+'px,'+(c[1]+dy)+'px) scale('+s+') translate('+(-c[0])+'px,'+(-c[1])+'px)';
+    var t0='translate('+c[0]+'px,'+c[1]+'px) scale(1) translate('+(-c[0])+'px,'+(-c[1])+'px)';
+    svg.append('path').attr('d',path(jc)).attr('class','jc-pop').attr('fill','#b22234').attr('stroke','#fff').attr('stroke-width',2/s)
+      .attr('filter','url(#jcShadow)').style('transform',t1).style('--t0',t0).style('--t1',t1);
+    var lx=c[0]+dx+62, ly=c[1]+dy-54;
+    svg.append('line').attr('x1',c[0]+dx+18).attr('y1',c[1]+dy-10).attr('x2',lx-6).attr('y2',ly+8).attr('stroke','#fff').attr('stroke-width',1.5);
+    svg.append('text').attr('x',lx).attr('y',ly).attr('fill','#fff').attr('font-family','-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif').attr('font-weight',700).attr('font-size',20).text('Jackson County');
+  }).catch(function(){fig.style.display='none'});
+})();
 </script>
 </body>
 </html>
