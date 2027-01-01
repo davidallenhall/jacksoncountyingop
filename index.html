@@ -128,9 +128,18 @@
   form.card button{margin-top:18px;width:100%;border:0}
   .thanks{display:none;background:#e9f6ee;color:#1d5b35;border-radius:10px;padding:14px;margin-top:14px;font-size:15px}
 
-  .news .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:48px;align-items:center}
-  .news .sec-head{margin-bottom:0}
-  .feed{width:100%;max-width:500px;height:600px;background:var(--cream);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;position:relative}
+  .news{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+  .news .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:56px;align-items:center;position:relative}
+  .news .sec-head{margin-bottom:0}.news .sec-head h2{color:#fff}.news .sec-head p{color:#d9dfea}.news .kicker{color:#f2b84b}
+  .fb-why{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px}
+  .fb-why li{display:flex;gap:12px;align-items:center;font-size:17px;color:#fff}
+  .fb-why .el{width:30px;height:27px;flex:none}
+  .btn-fb{background:#1877f2;color:#fff;display:inline-flex;align-items:center;gap:10px}
+  .btn-fb:hover{background:#0f63d1;color:#fff}
+  .btn-fb svg{width:20px;height:20px}
+  .phone{width:100%;max-width:380px;margin:0 auto;background:#0b1730;border-radius:44px;padding:14px;box-shadow:0 30px 60px rgba(0,0,0,.35),inset 0 0 0 2px #2a3d63}
+  .phone-top{height:22px;display:flex;justify-content:center;align-items:center}.phone-top span{width:90px;height:6px;border-radius:6px;background:#2a3d63}
+  .feed{width:100%;height:600px;background:#fff;border-radius:30px;overflow:hidden;position:relative}
   .feed iframe{position:relative;display:block;width:100%;height:600px;border:0}
   .feed-note{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;font-size:15px;color:var(--muted)}
   @media (max-width:900px){.news .grid{grid-template-columns:minmax(0,1fr);gap:28px}}
@@ -434,15 +443,20 @@
     </div>
   </section>
 
-  <section id="news" class="news alt">
+  <section id="news" class="news">
     <div class="wrap grid">
       <div class="sec-head">
-        <div class="kicker sans">News</div>
-        <h2>Latest from the Party</h2>
-        <p>Photos, event news and updates, straight from our Facebook page.</p>
-        <div class="btns sans" style="margin-top:20px"><a class="btn btn-navy" href="https://www.facebook.com/jcrepublicans" target="_blank" rel="noopener">Follow us on Facebook</a></div>
+        <div class="kicker sans">Live from Facebook</div>
+        <h2>What's happening right now</h2>
+        <p>Our Facebook page is where news breaks first. Every post shows up here the moment we share it.</p>
+        <ul class="fb-why sans">
+          <li><span class="el" aria-hidden="true"></span>Event reminders and Lincoln Day news</li>
+          <li><span class="el" aria-hidden="true"></span>2027 election dates and filing deadlines</li>
+          <li><span class="el" aria-hidden="true"></span>Photos from around Jackson County</li>
+        </ul>
+        <div class="btns sans" style="margin-top:26px"><a class="btn btn-fb" href="https://www.facebook.com/jcrepublicans" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>Follow us on Facebook</a></div>
       </div>
-      <div class="feed sans" id="fbFeed"><div class="feed-note"><span>Posts not showing? <a href="https://www.facebook.com/jcrepublicans" target="_blank" rel="noopener">See them on Facebook</a>.</span></div></div>
+      <div class="phone"><div class="phone-top"><span></span></div><div class="feed sans" id="fbFeed"><div class="feed-note"><span>Posts not showing? <a href="https://www.facebook.com/jcrepublicans" target="_blank" rel="noopener">See them on Facebook</a>.</span></div></div></div>
     </div>
     <script>
     /* Facebook Page Plugin: loads when the section is near the screen, sized to fit (180 to 500 px) */
